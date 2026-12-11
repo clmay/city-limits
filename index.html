@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>City limits within 100 miles of Eugene, OR</title>
+  <meta name="description" content="Zoomable map of the city limits of every Oregon city within 100 miles of Eugene, with public and private land ownership." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 3h7v3h3v7H3z' fill='%23f3c6d8' stroke='%23b3124f' stroke-width='2'/></svg>" />
+  <link rel="stylesheet" href="lib/maplibre-gl.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="map"></div>
+
+  <div class="bar">
+    <h1 class="sr-only">City limits within 100 miles of Eugene, Oregon</h1>
+    <select id="city" aria-label="Go to a city">
+      <option value="">Go to a city…</option>
+    </select>
+    <button id="land-toggle" type="button" aria-pressed="true">Land owners</button>
+  </div>
+
+  <section id="panel" aria-label="Map key and details">
+    <div id="info" aria-live="polite" hidden>
+      <button id="info-close" type="button" aria-label="Close details">×</button>
+      <h2 id="info-title"></h2>
+      <p id="info-city"></p>
+      <p id="info-land"></p>
+    </div>
+    <details id="key">
+      <summary>Map key</summary>
+      <ul id="key-list">
+        <li><i class="swatch city"></i>City limits</li>
+        <li><i class="swatch ring"></i>100 miles from Eugene</li>
+      </ul>
+      <p class="note">Tap the map to see the city and landowner type. Land ownership is general and records for non-federal land are incomplete. Don’t rely on this map for legal boundaries or permission to enter.</p>
+    </details>
+  </section>
+
+  <p id="message" role="alert" hidden></p>
+
+  <script src="lib/pmtiles.js"></script>
+  <script src="lib/basemaps.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
